@@ -12,7 +12,7 @@
 
 ### Entorno
 
-Modifico la sección del contenedor de odoo en el compose:
+Modifico la sección del contenedor de odoo en el compose con los `bind-mounts`:
 
 ![compose](./imgs/yamlcompose.png)
 
@@ -32,19 +32,19 @@ Creo una base de datos llamada `taller_dev` (sin `demo data`) y activo el modo d
 
 ### Paso 1 - Generar el módulo con scaffold
 
-Para generar la estructura ejecuto el siguiente comando y compruebo con `ls`:
+Para generar la estructura base del módulo ejecuto el siguiente comando y compruebo con `ls`:
 
 ![auto](./imgs/auto-base.png)
 
 ### Paso 2 - Arreglar los permisos
 
-Para arreglar los permisos ejecuto estos comandos:
+Para arreglar los permisos ejecuto estos comandos que dan permiso al usuario del contenedor de odoo y a mi propio usuario en local:
 
 ![permisos](./imgs/permisos.png)
 
 ### Paso 3 - La carpeta del módulo es el repositorio
 
-Creo el repositorio en github y hago git init en `extra-addons/parguela_reparaciones`:
+Creo el repositorio en github y hago `git init` en `extra-addons/parguela_reparaciones`:
 
 ![git](./imgs/git.png)
 
@@ -54,7 +54,7 @@ Compruebo los permisos de los archivos:
 
 ### Paso 4 - Adaptar el manifiesto
 
-Modifico `__manifest__.py`:
+Modifico `__manifest__.py` de la siguiente forma:
 
 ![manifiesto](./imgs/manifest.png)
 
@@ -92,15 +92,15 @@ Al recrear el contenedor compruebo que ahora sale el módulo después de darle a
 
 ### Paso 1 - La clase
 
-Entro en el archivo `models.py` y pongo lo siguiente:
+Entro en el archivo `models.py` e indico en una clase los atributos que va a tener cada entrada:
 
 ![models](./imgs/models.png)
 
-Después compruebo que está el import de models en `__init__.py`.
+Después compruebo que está el `import` de models en `__init__.py`.
 
 ### Paso 2 - Los permisos
 
-Modifico `ir.model.access.csv` para que se vea así:
+Modifico `ir.model.access.csv` para que todos los usuarios puedan acceder:
 
 ![model-access](./imgs/model-access.png)
 
@@ -147,13 +147,13 @@ En `Ajustes → Técnico → Estructura de la base de datos → Modelos` (con el
 
 ![tecnico](./imgs/tecnico.png)
 
-> PD: En el historial de comits verás Hito 2 e Hito 2 - manifest, el primero es el commit del hito y en el segundo agrego el `__manifest__.py` (se me olvidó de agregarlo con `git add` al hacer el `commit`).
+> PD: En el historial de commits verás Hito 2 e Hito 2 - manifest, el primero es el commit del hito y en el segundo agrego el `__manifest__.py` (se me olvidó de agregarlo con `git add` al hacer el `commit`).
 
 ## Hito 3 - Pantallas
 
 ### Paso 1 - El fichero de vistas
 
-Abro `views/views.xml` borro todo su contenido y añado esto:
+Abro `views/views.xml` borro todo su contenido y añado esto (define como se ve desde la interfaz):
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -232,11 +232,11 @@ A continuación creo las reparaciones indicadas:
 
 ![repa](./imgs/reparaciones-creadas.png)
 
-## Hito 4 - Busqueda y ciclo
+## Hito 4 - Búsqueda y ciclo
 
 ### Paso 1 - La vista de búsqueda
 
-En `views.xml` añado lo siguiente antes de la acción:
+En `views.xml` añado lo siguiente antes de la acción (para el menú de búsqueda):
 
 ![busqueda](./imgs/viewbusqueda.png)
 
@@ -256,7 +256,7 @@ Desinstalo el módulo desde aplicaciones y compruebo que ya no existe la tabla d
 
 ![tabla](./imgs/tablaeliminada.png)
 
-También comrpuebo que ya no aparece el taller instalado en odoo.
+También compruebo que ya no aparece el taller instalado en odoo.
 
 ![odoo](./imgs/taller-odoo.png)
 
@@ -287,7 +287,7 @@ Creo de nuevo la reparación `REP-001`:
 
     Prompt: ¿Qué hace la variable de entorno `ODOO_RC`?
 
-    Modificaciones y uso: Sólo lo utilice para saber que hace esa variable
+    Modificaciones y uso: Solo lo utilicé para saber que hace esa variable
 
 
 
