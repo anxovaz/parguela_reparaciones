@@ -7,7 +7,7 @@
 'license': 'LGPL-3',
 'depends': ['base'],
 'data': [
-# 'security/ir.model.access.csv',
+'security/ir.model.access.csv', #descomento esto
 'views/views.xml',
 'views/templates.xml',
 ],
