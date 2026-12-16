@@ -42,6 +42,24 @@ avería que indica el cliente..."/>
 </form>
 </field>
 </record>
+  <!-- VISTA BÚSQUEDA -->
+<record id="reparacion_view_search" model="ir.ui.view">
+<field name="name">parguela.reparacion.search</field>
+<field name="model">parguela.reparacion</field>
+<field name="arch" type="xml">
+<search>
+<field name="name"/>
+<field name="cliente"/>
+<field name="numero_serie"/>
+<filter string="Pendientes" name="pendientes"
+domain="[('estado', '!=', 'entregada')]"/>
+<filter string="En garantía" name="garantia"
+domain="[('en_garantia', '=', True)]"/>
+<filter string="Estado" name="agrupar_estado"
+context="{'group_by': 'estado'}"/>
+</search>
+</field>
+</record>
 <!-- ACCIÓN: qué se abre al pulsar el menú -->
 <record id="reparacion_action" model="ir.actions.act_window">
 <field name="name">Reparaciones</field>

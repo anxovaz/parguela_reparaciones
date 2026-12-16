@@ -216,6 +216,8 @@ action="reparacion_action"/>
 </odoo>
 ```
 
+> Para verificar que el xml es correcto lo paso por un XML validator https://jsonformatter.org/xml-validator
+
 ### Paso 2 - Actualizar y probar
 
 Actualizo únicamente el módulo desde odoo (desde Aplicaciones), no reinicio el contenedor.
@@ -229,6 +231,42 @@ A continuación creo las reparaciones indicadas:
 ![reparación1](./imgs/rep001.png)
 
 ![repa](./imgs/reparaciones-creadas.png)
+
+## Hito 4 - Busqueda y ciclo
+
+### Paso 1 - La vista de búsqueda
+
+En `views.xml` añado lo siguiente antes de la acción:
+
+![busqueda](./imgs/viewbusqueda.png)
+
+> Para verificar que el xml es correcto lo paso por un XML validator https://jsonformatter.org/xml-validator
+
+Una vez cambiado actualizo el módulo y el navegador, después pruebo a buscar `HW001` por Número de serie.
+
+![numserie](./imgs/numserie.png)
+
+Filtro la búsqueda por `Pendientes` y agrupo por `estado`:
+
+![pendientes](./imgs/pendientes-estado.png)
+
+### Paso 2 - Desinstalar y volver a instalar
+
+Desinstalo el módulo desde aplicaciones y compruebo que ya no existe la tabla de reparaciones:
+
+![tabla](./imgs/tablaeliminada.png)
+
+También comrpuebo que ya no aparece el taller instalado en odoo.
+
+![odoo](./imgs/taller-odoo.png)
+
+Instalo de nuevo el módulo y compruebo que no aparecen las reparaciones anteriormente creadas.
+
+![taller](./imgs/taller-vacio.png)
+
+Creo de nuevo la reparación `REP-001`:
+
+![recreada](./imgs/rep-recreada.png)
 
 ## Incidencias
 
