@@ -88,6 +88,64 @@ Al recrear el contenedor compruebo que ahora sale el módulo después de darle a
 
 ![reparaciones](./imgs/reparaciones.png)
 
+## Hito 2 - Modelo
+
+### Paso 1 - La clase
+
+Entro en el archivo `models.py` y pongo lo siguiente:
+
+![models](./imgs/models.png)
+
+Después compruebo que está el import de models en `__init__.py`.
+
+### Paso 2 - Los permisos
+
+Modifico `ir.model.access.csv` para que se vea así:
+
+![model-access](./imgs/model-access.png)
+
+Y quito el comentario de `__manifest__.py`:
+
+```python
+{
+'name': 'ParguelaPlus Reparaciones',
+'summary': 'Registro de los equipos que entran al taller',
+'author': 'Anxo Vázquez Lorenzo',
+'category': 'Services',
+'version': '19.0.1.0.0',
+'license': 'LGPL-3',
+'depends': ['base'],
+'data': [
+'security/ir.model.access.csv', #descomento esto
+'views/views.xml',
+'views/templates.xml',
+],
+'demo': [
+'demo/demo.xml',
+],
+'application': True,
+}
+```
+
+### Paso 3 - Cargar los cambios
+
+Reinicio el contenedor de odoo con `docker restart` y actualizo el módulo en odoo.
+
+Compruebo que no aparecen errores en los `logs` del contenedor:
+
+```shell
+docker logs --tail=50 tarea15-sxe-odoo-1
+```
+
+### Paso 4 - Comprobar la tabla
+
+Miro las columnas de la tabla desde `PGAdmin`:
+
+![columnas](./imgs/columnas-db.png)
+
+En `Ajustes → Técnico → Estructura de la base de datos → Modelos` (con el modo desarrollador) busco el `parguela.reparacion` y miro la ficha:
+
+![tecnico](./imgs/tecnico.png)
 
 ## Incidencias
 
