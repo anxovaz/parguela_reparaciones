@@ -1,60 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="parguela_reparaciones.list">
-      <field name="name">parguela_reparaciones list</field>
-      <field name="model">parguela_reparaciones.parguela_reparaciones</field>
-      <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
-        </list>
-      </field>
-    </record>
--->
-
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="parguela_reparaciones.action_window">
-      <field name="name">parguela_reparaciones window</field>
-      <field name="res_model">parguela_reparaciones.parguela_reparaciones</field>
-      <field name="view_mode">list,form</field>
-    </record>
--->
-
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="parguela_reparaciones.action_server">
-      <field name="name">parguela_reparaciones server</field>
-      <field name="model_id" ref="model_parguela_reparaciones_parguela_reparaciones"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
-      </field>
-    </record>
--->
-
-    <!-- Top menu item -->
-<!--
-    <menuitem name="parguela_reparaciones" id="parguela_reparaciones.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="parguela_reparaciones.menu_1" parent="parguela_reparaciones.menu_root"/>
-    <menuitem name="Menu 2" id="parguela_reparaciones.menu_2" parent="parguela_reparaciones.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="parguela_reparaciones.menu_1_list" parent="parguela_reparaciones.menu_1"
-              action="parguela_reparaciones.action_window"/>
-    <menuitem name="Server to list" id="parguela_reparaciones" parent="parguela_reparaciones.menu_2"
-              action="parguela_reparaciones.action_server"/>
--->
-  </data>
+<!-- VISTA LISTA -->
+<record id="reparacion_view_list" model="ir.ui.view">
+<field name="name">parguela.reparacion.list</field>
+<field name="model">parguela.reparacion</field>
+<field name="arch" type="xml">
+<list>
+<field name="name"/>
+<field name="cliente"/>
+<field name="equipo"/>
+<field name="fecha_entrada"/>
+<field name="estado"/>
+<field name="presupuesto"/>
+</list>
+</field>
+</record>
+<!-- VISTA FORMULARIO -->
+<record id="reparacion_view_form" model="ir.ui.view">
+<field name="name">parguela.reparacion.form</field>
+<field name="model">parguela.reparacion</field>
+<field name="arch" type="xml">
+<form>
+<sheet>
+<group>
+<group string="Cliente y equipo">
+<field name="name"/>
+<field name="cliente"/>
+<field name="equipo"/>
+<field name="numero_serie"/>
+</group>
+<group string="Taller">
+<field name="fecha_entrada"/>
+<field name="estado"/>
+<field name="presupuesto"/>
+<field name="en_garantia"/>
+</group>
+  </group>
+<field name="averia" placeholder="Describe la
+avería que indica el cliente..."/>
+</sheet>
+</form>
+</field>
+</record>
+<!-- ACCIÓN: qué se abre al pulsar el menú -->
+<record id="reparacion_action" model="ir.actions.act_window">
+<field name="name">Reparaciones</field>
+<field name="res_model">parguela.reparacion</field>
+<field name="view_mode">list,form</field>
+</record>
+<!-- MENÚS: raíz, categoría y opción que llama a la acción -->
+<menuitem id="reparacion_menu_root" name="Taller"/>
+<menuitem id="reparacion_menu_gestion" name="Gestión"
+parent="reparacion_menu_root"/>
+<menuitem id="reparacion_menu_reparaciones" name="Reparaciones"
+parent="reparacion_menu_gestion"
+action="reparacion_action"/>
 </odoo>

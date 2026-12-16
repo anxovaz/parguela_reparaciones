@@ -147,6 +147,89 @@ En `Ajustes → Técnico → Estructura de la base de datos → Modelos` (con el
 
 ![tecnico](./imgs/tecnico.png)
 
+> PD: En el historial de comits verás Hito 2 e Hito 2 - manifest, el primero es el commit del hito y en el segundo agrego el `__manifest__.py` (se me olvidó de agregarlo con `git add` al hacer el `commit`).
+
+## Hito 3 - Pantallas
+
+### Paso 1 - El fichero de vistas
+
+Abro `views/views.xml` borro todo su contenido y añado esto:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- VISTA LISTA -->
+<record id="reparacion_view_list" model="ir.ui.view">
+<field name="name">parguela.reparacion.list</field>
+<field name="model">parguela.reparacion</field>
+<field name="arch" type="xml">
+<list>
+<field name="name"/>
+<field name="cliente"/>
+<field name="equipo"/>
+<field name="fecha_entrada"/>
+<field name="estado"/>
+<field name="presupuesto"/>
+</list>
+</field>
+</record>
+<!-- VISTA FORMULARIO -->
+<record id="reparacion_view_form" model="ir.ui.view">
+<field name="name">parguela.reparacion.form</field>
+<field name="model">parguela.reparacion</field>
+<field name="arch" type="xml">
+<form>
+<sheet>
+<group>
+<group string="Cliente y equipo">
+<field name="name"/>
+<field name="cliente"/>
+<field name="equipo"/>
+<field name="numero_serie"/>
+</group>
+<group string="Taller">
+<field name="fecha_entrada"/>
+<field name="estado"/>
+<field name="presupuesto"/>
+<field name="en_garantia"/>
+</group>
+  </group>
+<field name="averia" placeholder="Describe la
+avería que indica el cliente..."/>
+</sheet>
+</form>
+</field>
+</record>
+<!-- ACCIÓN: qué se abre al pulsar el menú -->
+<record id="reparacion_action" model="ir.actions.act_window">
+<field name="name">Reparaciones</field>
+<field name="res_model">parguela.reparacion</field>
+<field name="view_mode">list,form</field>
+</record>
+<!-- MENÚS: raíz, categoría y opción que llama a la acción -->
+<menuitem id="reparacion_menu_root" name="Taller"/>
+<menuitem id="reparacion_menu_gestion" name="Gestión"
+parent="reparacion_menu_root"/>
+<menuitem id="reparacion_menu_reparaciones" name="Reparaciones"
+parent="reparacion_menu_gestion"
+action="reparacion_action"/>
+</odoo>
+```
+
+### Paso 2 - Actualizar y probar
+
+Actualizo únicamente el módulo desde odoo (desde Aplicaciones), no reinicio el contenedor.
+
+Una vez actualizado, entro en la sección de `Taller` pulso `Nuevo` e intento guardar sin un cliente, compruebo que no me deja.
+
+![nuevo-taller](./imgs/nuevo-taller.png)
+
+A continuación creo las reparaciones indicadas:
+
+![reparación1](./imgs/rep001.png)
+
+![repa](./imgs/reparaciones-creadas.png)
+
 ## Incidencias
 
 | Síntoma | Causa | Solución |
